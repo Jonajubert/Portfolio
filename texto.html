@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Optimización para Motores de Búsqueda -->
+    <meta name="description" content="Portfolio personal">
+    <meta name="keywords" content="Portfolio,proyectos,datos,validación,etiquetas,profecional,presentación ">
+    <meta name="author" content="Jonatan Jubert">
+    <link rel="stylesheet" href="css/style_texto.css">
+  
+    <!-- Archivo JS para el modo claro/oscuro -->    
+    <script src="js/modo.js" defer></script>
+
+<!-- Permite indexación -->
+    <meta name="robots" content="index, follow">
+
+<!-- TItulo mostrado en la hoja del navegador -->
+    <title>Portfolio - Jonatan Jubert</title>
+
+</head>
+
+<body>
+    <div id="layout">
+        <header id="header">
+            <h1>Jonatan Jubert</h1>
+            <h2>Desarrollador Web Junior</h2>
+
+    <!-- NAV con link a las demas paginas-->
+            <nav id="nav" aria-label="Menu principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a>Texto</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+<!--Si uso un section W3C me obliga a poner un h2, por eso utilizo un div, sino, no lo puedo acomodor en el lado derecho de la pagina-->
+            <div id="button">
+                <button id="btnModo" type="button">
+                    Modo oscuro
+                </button>
+            </div>
+        </header>
+
+        <main id="main">
+
+            <section id="section">
+                <h2> Manejo de Texto y Tipografía</h2>
+                
+                <!--En el contenedor use un div para poder ordenar el titulo "Sobre mi" por arriba de las otras dos cajas usando flex-->
+                <!--Si usaba un section W3C me obliga a poner otro h2 mas-->
+                    <div class="contenedor">
+                        <article class="caja">
+                            <h3>Texto</h3>
+                            <p>
+                                <strong>Lorem ipsum dolor sit amet</strong>, consectetur adipiscing elit. 
+                                <em>Integer vitae sapien non arcu facilisis tempor</em>, sed dignissim ipsum. 
+                                <mark>Praesent commodo sem nec velit cursus</mark>, vitae luctus lorem malesuada. 
+                                Donec placerat, quam eu feugiat gravida, massa neque tincidunt lacus, non 
+                                efficitur justo augue sit amet mi.
+                            </p>
+
+                            <p>
+                                Como referencia para este portfolio, tomo la idea de que 
+                                <cite>“un sitio web debe comunicar de forma clara, ordenada y accesible”</cite>
+                            </p>
+
+                            <p>
+                                <strong>Lorem ipsum dolor sit amet</strong>, consectetur adipiscing elit. 
+                                <em>Integer vitae sapien non arcu facilisis tempor</em>, sed dignissim ipsum. 
+                                <mark>Praesent commodo sem nec velit cursus</mark>, vitae luctus lorem malesuada. 
+                                Donec placerat, quam eu feugiat gravida, massa neque tincidunt lacus, non 
+                                efficitur justo augue sit amet mi.
+                            </p>
+                        </article>  
+                    </div>
+            </section>
+        </main>
+
+        <aside id="aside">
+            <section id="section">
+                <h2>Aside</h2>
+                
+                <!--En el contenedor use un div para poder ordenar el titulo "Sobre mi" por arriba de las otras dos cajas usando flex-->
+                <!--Si usaba un section W3C me obliga a poner otro h2 mas-->
+                    <div class="contenedor">
+
+                        <article class="caja">
+                            <h3>Texto</h3>
+                            <p>
+                                <strong>Lorem ipsum dolor sit amet</strong>, consectetur adipiscing elit. 
+                                <em>Integer vitae sapien non arcu facilisis tempor</em>, sed dignissim ipsum. 
+                                <mark>Praesent commodo sem nec velit cursus</mark>, vitae luctus lorem malesuada. 
+                                Donec placerat, quam eu feugiat gravida, massa neque tincidunt lacus, non 
+                                efficitur justo augue sit amet mi.
+                            </p>
+
+                            <p>
+                                Como referencia para este portfolio, tomo la idea de que 
+                                <cite>“un sitio web debe comunicar de forma clara, ordenada y accesible”</cite>
+                            </p>
+                        </article>  
+                    </div>
+            </section>
+        </aside>
+
+        <footer id="footer">
+            <!--Nuevamente aca sepero en tres componentes con un DIV, la w3c no me permite usar section en el footer y si lo uso me obliga a usar un H.-->
+            <div class="caja_footer">
+                <p>&copy; 2026 Todos los derechos reservados.</p>
+                <p>Fecha de publicación: 07 de junio de 2026</p>
+                <address>Email: jonatan_jubert@hotmail.com</address>
+            </div>
+
+            <nav class="caja_footer" aria-label="Menu footer">
+                <a href="https://linkedin.com">LinkedIn</a>
+                <a href="https://github.com">GitHub</a>
+                <a href="https://instagram.com">Instagram</a>
+            </nav>   
+
+            <div class="caja_footer">
+                <img src="img/valid-html20.png" alt="HTML5 válido">
+                <img src="img/valid-css.png" alt="CSS3 válido">
+            </div>
+            
+        </footer>
+    </div>  
+
+
+</body>
+
+</html>

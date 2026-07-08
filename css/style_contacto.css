@@ -1,0 +1,296 @@
+/*Layout: Configuracion general de la ppagina y el grid*/
+#layout{
+        display: grid;
+        height: 100vh;
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: 1fr auto 150px;
+
+        grid-template-areas: 
+            "header header"
+            "main main"
+            "footer footer";
+        }
+
+body {
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 20px;
+        margin: 0;
+
+        background-color: var(--fondo-body);
+        color: var(--texto-body);
+}
+
+/*header*/
+#header{
+        grid-area:header;
+        margin: 0px;
+        background: linear-gradient(to right, #0cbaba, #380036);
+        color: rgb(255, 255, 255);
+        text-align: center;
+        padding: 0px;        
+}
+
+/*Sin el punto del ul y sin margen en el nav*/
+ul {
+    list-style: none;
+    padding: 0;
+}
+/*fin header*/
+
+/*main*/
+#main{
+        grid-area:main;
+        padding: 20px;
+        box-shadow: 0 10px 15px rgba(0,0,0,.5);
+
+        background: var(--fondo-main);
+        color: var(--texto-body);
+}
+
+/*Estilos del form*/
+#contacto {
+
+    margin: auto;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 15px rgba(0,0,0,.5);
+
+    background: var(--fondo-contacto);
+    color: var(--texto-contacto);
+}
+
+#contacto h2 {
+    color: white;
+}
+
+form {
+
+    padding: 20px;
+    border-radius: 15px;
+
+    background-color: var(--fondo-form);
+    color: var(--texto-form);
+}
+
+fieldset {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+}
+
+legend {
+    font-weight: bold;
+    padding: 0;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    box-sizing: border-box;
+
+    background-color: var(--fondo-form);
+    color: var(--texto-form);
+}
+
+fieldset p {
+    display: block;
+    color: #333;
+    font-size: 12px;
+    margin: 0;
+}
+
+input {
+    border: 2px solid rgb(76, 93, 243);
+}
+
+/* campos  obligatorios */
+input[required] {
+    border: 2px solid red;
+}
+
+textarea[required] {
+    border: 2px solid red;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #ff6600;
+    box-shadow: 0 0 8px rgba(255,102,0,0.4);
+}
+
+#obligatorio{
+    font-size: small;
+}
+
+.btn-primary {
+    background-color: #0b3761;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: #380036;
+}
+
+/*todo lo que involuca al footer*/
+#footer{
+        grid-area:footer;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-evenly;
+        align-items: center;
+
+        margin: 0;
+        background: linear-gradient(to right, #0cbaba, #380036);
+        color: white;
+
+}
+
+#footer .caja_footer{
+    display: flex;
+    flex-direction: column;
+    
+}
+
+#footer p {
+    margin: 5px;
+}
+
+#footer address{
+    margin: 5px;
+}
+
+/* Links externos */
+
+a[href^="http"] {
+    color: rgb(131, 248, 53);
+    font-weight: bold;
+    margin:  10px;
+}
+
+a[href^="http"]::after {
+    content: " ↗";
+    font-size: 10px;
+}
+
+/* Estilo para los a*/
+a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+/*fin footer*/
+
+/*Tamaños y pesos para h1 h2 h3*/
+h1 {
+    font-size: 50px;
+    font-weight: bold;
+}
+
+h2 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+h3 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+
+/****** PSEUDO CLASES ******/
+
+/* Hover menú */
+nav a:hover {
+    color: #ffcc66;
+    text-decoration: underline;
+}
+
+/****** PSEUDO ELEMENTOS ******/
+
+/* Decoración antes de cada título */
+
+h2::before {
+    content: "▌ ";
+    color: rgb(73, 73, 255);
+}
+
+/* Texto después de links externos */
+/*El mismo utilizado en links externos del punto D*/
+a[href^="http"]::after {
+    content: " ↗";
+    font-size: 0.8rem;
+}
+
+/* diseño de color al seleccionar cualquier texto  */
+
+::selection {
+    background-color: #44d1ba;
+    color: white;
+}
+
+/****** RELACIONES ENTRE ELEMENTOS ******/
+
+/* Descendiente */
+
+nav a {
+    color: rgb(255, 255, 255);
+    margin: 10px;
+    font-weight: bold;
+}
+
+/* Hijo directo */
+
+nav > ul > li {
+    display: inline-block;
+}
+
+/****** MODO CLARO / OSCURO CON VARIABLES ******/
+
+/* Variables del modo claro */
+:root {
+    --fondo-body: white;
+    --texto-body: black;
+    --fondo-main: linear-gradient(to right, #CFE7FA 50%, #a7c8e7 100%);
+    --fondo-contacto: linear-gradient(to right, #67a1d1 50%, #0b3761 100%);
+    --texto-contacto: white;
+    --fondo-form: white;
+    --texto-form: black;
+}
+
+/* Variables del modo oscuro */
+body.modo-oscuro {
+    --fondo-body: rgb(37, 37, 37);
+    --texto-body: white;
+    --fondo-main: rgb(49, 49, 49);
+    --fondo-contacto:   rgb(53, 53, 53);
+    --texto-contacto: white;
+    --fondo-form: rgb(53, 53, 53);
+    --texto-form: white;
+}
+
+/* Estilo del botón modo oscuro */
+#btnModo {
+
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+#button{
+    display: flex;
+    justify-content: flex-end;
+    
+}

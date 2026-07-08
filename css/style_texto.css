@@ -1,0 +1,269 @@
+/*Layout: Configuracion general de la ppagina y el grid*/
+#layout{
+        display: grid;
+        height: 100vh;
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: auto auto auto;
+
+        grid-template-areas: 
+            "header header"
+            "main aside"
+            "footer footer";
+        }
+
+body {
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 20px;
+        margin: 0;
+
+        background-color: var(--fondo-body);
+        color: var(--texto-body);
+        
+}
+
+/*header*/
+#header{
+        grid-area:header;
+        margin: 0px;
+        background: linear-gradient(to right, #0cbaba, #380036);
+        color: rgb(255, 255, 255);
+        text-align: center;
+        padding: 0px;        
+}
+
+/*Sin el punto del ul y sin margen en el nav*/
+ul {
+    list-style: none;
+    padding: 0;
+}
+/*fin header*/
+
+/*main*/
+#main{
+        grid-area:main;
+        margin: 20px;
+        border-radius: 10px;
+        padding: 20px;
+        
+        background: var(--fondo-main);
+        color: var(--texto-body);
+}
+
+.contenedor{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.caja{
+
+    border-radius: 20px;
+    box-shadow: 0 10px 15px rgba(0,0,0,.5);
+
+    background: var(--fondo-caja);
+    color: var(--texto-caja);
+}
+
+#aside{
+        grid-area:aside;
+        margin: 20px;
+        border-radius: 10px;
+        padding: 20px;
+        
+        background: var(--fondo-main);
+        color: var(--texto-body);
+}
+
+.caja p{
+    margin: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    word-spacing: 2px;
+}
+
+/*Tipografia*/
+
+strong {
+    font-weight: 700;
+    color: rgb(1, 48, 92);
+}
+
+/* Énfasis */
+em {
+    font-style: italic;
+    color: rgb(73, 0, 73);
+}
+
+/* Texto resaltado */
+mark {
+    background-color: #ffcc66;
+    color: black;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* Citas */
+cite {
+    margin-top: 10px;
+    font-style: italic;
+    color: rgb(212, 212, 240);
+}
+
+
+
+
+/*Fin de diseño  del main*/
+
+/*todo lo que involuca al footer*/
+#footer{
+        grid-area:footer;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-evenly;
+        align-items: center;
+
+        margin: 0;
+        background: linear-gradient(to right, #0cbaba, #380036);
+        color: white;
+
+}
+
+#footer .caja_footer{
+    display: flex;
+    flex-direction: column;
+}
+
+#footer p {
+    text-decoration: none;
+    margin: 5px;
+}
+
+#footer address{
+    margin: 5px;
+}
+
+/* Links externos */
+
+a[href^="http"] {
+    color: rgb(131, 248, 53);
+    font-weight: bold;
+    margin:  10px;
+}
+
+a[href^="http"]::after {
+    content: " ↗";
+    font-size: 10px;
+}
+
+/* Estilo para los a*/
+a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+/*fin footer*/
+
+/*Tamaños y pesos para h1 h2 h3*/
+h1 {
+    font-size: 50px;
+    font-weight: bold;
+}
+
+h2 {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+h3 {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+
+/****** PSEUDO CLASES ******/
+
+/* Hover menú */
+nav a:hover {
+    color: #ffcc66;
+    text-decoration: underline;
+}
+
+/****** PSEUDO ELEMENTOS ******/
+
+/* Decoración antes de cada título */
+
+h2::before {
+    content: "▌ ";
+    color: rgb(73, 73, 255);
+}
+
+/* Texto después de links externos */
+/*El mismo utilizado en links externos del punto D*/
+a[href^="http"]::after {
+    content: " ↗";
+    font-size: 0.8rem;
+}
+
+/* diseño de color al seleccionar cualquier texto  */
+
+::selection {
+    background-color: #44d1ba;
+    color: white;
+}
+
+/****** RELACIONES ENTRE ELEMENTOS ******/
+
+/* Descendiente */
+
+nav a {
+    color: rgb(255, 255, 255);
+    margin: 10px;
+    font-weight: bold;
+}
+
+/* Hijo directo */
+
+nav > ul > li {
+    display: inline-block;
+}
+
+/****** MODO CLARO / OSCURO ******/
+
+/* Variables del modo claro */
+:root {
+    --fondo-body: white;
+    --texto-body: black;
+    --fondo-caja: linear-gradient(to right, #b3c8da 50%, #6586a5 100%);
+    --texto-caja: black;
+    --fondo-main: linear-gradient(to right, #CFE7FA 50%, #a7c8e7 100%);
+}
+
+/* Variables del modo oscuro */
+body.modo-oscuro {
+    --fondo-body: rgb(37, 37, 37);
+    --texto-body: white;
+    --fondo-main: rgb(49, 49, 49);
+    --fondo-caja: rgb(53, 53, 53);
+    --texto-caja: white;
+
+}
+
+
+/* Estilo del botón modo oscuro */
+#btnModo {
+
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+#button{
+    display: flex;
+    justify-content: flex-end;
+
+}

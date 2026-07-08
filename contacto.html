@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Optimización para Motores de Búsqueda -->
+    <meta name="description" content="Portfolio personal">
+    <meta name="keywords" content="Portfolio,proyectos,datos,validación,etiquetas,profecional,presentación ">
+    <meta name="author" content="Jonatan Jubert">
+    <link rel="stylesheet" href="css/style_contacto.css">
+
+        
+<!-- Archivo JS para el modo claro/oscuro -->    
+    <script src="js/modo.js" defer></script>
+
+<!-- Permite indexación -->
+    <meta name="robots" content="index, follow">
+
+<!-- TItulo mostrado en la hoja del navegador -->
+    <title>Portfolio - Jonatan Jubert</title>
+
+</head>
+
+<body>
+    <div id="layout">
+        <header id="header">
+            <h1>Jonatan Jubert</h1>
+            <h2>Desarrollador Web Junior</h2>
+
+    <!-- NAV con link a las demas paginas-->
+            <nav id="nav" aria-label="Menu principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="texto.html">Texto</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a>Contacto</a></li>
+                </ul>
+            </nav>
+<!--Lo mismo que en el anteriro, si uso un section la W3C me dice que lleva un h2-->
+<!--Si no lo encapsulo, no lo puedo acomodar en el lado derecho-->
+            <div id="button">
+                <button id="btnModo" type="button">
+                    Modo oscuro
+                </button>
+            </div>
+        </header>
+
+        <main id="main">
+         
+    <!-- SECTION con info de contacto-->
+            <section id="contacto">
+                <h2>Contacto</h2>
+
+                <form aria-labelledby="titulo-contacto">
+                    <fieldset>
+                        <legend>Datos personales</legend>
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" minlength="3" aria-describedby="ayuda-nombre">
+                        <p id="ayuda-nombre">Ingrese al menos 3 caracteres.</p>
+                        
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required aria-describedby="ayuda-email">
+                        <p id="ayuda-email">Ingrese un correo válido. Ejemplo: nombre@email.com</p>
+
+                        <label for="telefono">Teléfono *</label>
+                        <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{10,15}" aria-describedby="ayuda-telefono">
+                        <p id="ayuda-telefono">Ingrese solo números, entre 10 y 15 dígitos.</p>
+                    </fieldset>
+
+                   
+                    
+                    <fieldset>
+                        <legend>Mensaje *</legend>
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required aria-describedby="ayuda-mensaje"></textarea>
+                        <p id="ayuda-mensaje">El mensaje debe tener al menos 10 caracteres.</p>
+                    </fieldset>
+
+                    <p id="obligatorio">* Obligatorios</p>
+
+                        <button class="btn-primary" type="submit">Enviar</button>
+                    
+                </form>
+            </section>
+
+        </main>
+
+        <footer id="footer">
+            <!--Nuevamente aca sepero en tres componentes con un DIV, la w3c no me permite usar section en el footer y si lo uso me obliga a usar un H.-->
+            <div class="caja_footer">
+                <p>&copy; 2026 Todos los derechos reservados.</p>
+                <p>Fecha de publicación: 07 de junio de 2026</p>
+                <address>Email: jonatan_jubert@hotmail.com</address>
+            </div>
+
+            <nav class="caja_footer" aria-label="Menu footer">
+                <a href="https://linkedin.com">LinkedIn</a>
+                <a href="https://github.com">GitHub</a>
+                <a href="https://instagram.com">Instagram</a>
+            </nav>   
+
+            <div class="caja_footer">
+                <img src="img/valid-html20.png" alt="HTML5 válido">
+                <img src="img/valid-css.png" alt="CSS3 válido">
+            </div>
+            
+        </footer>
+    </div>   
+
+</body>
+
+</html>
